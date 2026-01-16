@@ -1,10 +1,28 @@
 "use client";
 
-import { APIProvider, Map, AdvancedMarker, Polyline } from "@vis.gl/react-google-maps";
+import { APIProvider, Map, AdvancedMarker, useMap } from "@vis.gl/react-google-maps";
 import { trails, pointsOfInterest } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Mountain } from "lucide-react";
+import { useEffect } from "react";
+
+const Polyline = (props: google.maps.PolylineOptions) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+
+    const polyline = new google.maps.Polyline(props);
+    polyline.setMap(map);
+
+    return () => {
+      polyline.setMap(null);
+    };
+  }, [map, props]);
+
+  return null;
+};
 
 export function InteractiveMap() {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
