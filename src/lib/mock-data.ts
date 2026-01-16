@@ -1,4 +1,4 @@
-import { Sun, Cloud, CloudRain, CloudSnow, Wind } from "lucide-react";
+import { Sun, Cloud, CloudRain, CloudSnow, Wind, CloudSun } from "lucide-react";
 
 export const mountainLocations = [
   { id: "mont-blanc", name: "Mont Blanc, Alps" },
